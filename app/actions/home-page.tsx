@@ -197,8 +197,8 @@ function NotesCard(handle: Handle<{ stats: DashboardStats }>) {
         <h2>How we count</h2>
         <ul>
           <li>
-            <strong>Open</strong> means a case isn't resolved yet. Cases marked not eligible yet
-            are in the total but not treated as open.
+            <strong>Open</strong> means a case isn't resolved yet. Dismissed cases, like duplicates
+            or ones that weren't eligible, are in the total but not treated as open.
           </li>
           <li>
             <strong>Business days</strong> are Monday to Friday in US Eastern time, with no holiday

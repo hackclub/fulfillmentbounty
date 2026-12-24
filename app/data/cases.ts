@@ -24,18 +24,18 @@ interface StatusInfo {
 
 // Insertion order is the order the status list renders in.
 const STATUSES = new Map<string, StatusInfo>([
-  ['Received', { state: 'open', label: 'Received' }],
-  ['Notified Program Author', { state: 'open', label: 'With program author' }],
-  ['Escalated to Leadership', { state: 'open', label: 'Escalated to leadership' }],
+  ['New', { state: 'open', label: 'Received' }],
+  ['Open', { state: 'open', label: 'In progress' }],
+  ['Awaiting Delivery', { state: 'open', label: 'Awaiting delivery' }],
   ['Resolved', { state: 'resolved', label: 'Resolved' }],
-  ['macondo - ineligible atm, dmed update msg', { state: 'ineligible', label: 'Not eligible yet' }],
+  ['Dismissed', { state: 'ineligible', label: 'Dismissed' }],
 ])
 const LABEL_ORDER = [...STATUSES.values()].map((info) => info.label).concat('Other')
 
 // A blank status is a submission nobody has triaged yet. An unrecognised status stays open so a
 // new workflow state can't quietly hide part of the backlog.
 const classify = (status: string | null): StatusInfo =>
-  STATUSES.get(status ?? 'Received') ?? { state: 'open', label: 'Other' }
+  STATUSES.get(status ?? 'New') ?? { state: 'open', label: 'Other' }
 
 const MS_PER_DAY = 86_400_000
 const dateParts = new Intl.DateTimeFormat('en-US', {
