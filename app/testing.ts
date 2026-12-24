@@ -15,8 +15,8 @@ export const TEST_ENV = {
 export const NO_ENV = Object.fromEntries(Object.keys(TEST_ENV).map((name) => [name, undefined]))
 
 export const TEST_CASES: CaseRecord[] = [
-  { createdAt: '2026-09-28T13:00:00.000Z', status: 'Received' },
-  { createdAt: '2026-09-16T13:00:00.000Z', status: 'Notified Program Author' },
+  { createdAt: '2026-09-28T13:00:00.000Z', status: 'New' },
+  { createdAt: '2026-09-16T13:00:00.000Z', status: 'Open' },
   { createdAt: '2026-08-03T13:00:00.000Z', status: 'Resolved' },
 ]
 
@@ -38,7 +38,7 @@ export function fakeServices({ cases = TEST_CASES, stored = null, writeStatus = 
           records: cases.map(({ createdAt, status }) => ({
             id: 'recTest',
             createdTime: createdAt,
-            fields: status === null ? {} : { fldelkdJ0nhMei58I: status },
+            fields: status === null ? {} : { fldq7NMcPN4Mok0I9: status },
           })),
         })
       case 'global-config.vercel.com':

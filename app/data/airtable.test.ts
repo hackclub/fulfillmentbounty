@@ -4,7 +4,7 @@ import { describe, it } from 'remix/test'
 import { stubFetch } from '../testing.ts'
 import { fetchCases } from './airtable.ts'
 
-const STATUS_FIELD = 'fldelkdJ0nhMei58I'
+const STATUS_FIELD = 'fldq7NMcPN4Mok0I9'
 
 function page(records: { createdTime: string; status?: unknown }[], offset?: string) {
   return Response.json({

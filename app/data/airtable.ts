@@ -2,9 +2,9 @@ import type { CaseRecord } from './cases.ts'
 
 const BASE_ID = process.env.AIRTABLE_BASE_ID ?? 'appZsKqurpcqFSdjX'
 const TABLE_ID = process.env.AIRTABLE_TABLE_ID ?? 'tblA92HVIjjTG9atD'
-// "Promise Fulfillment Status". It is the only field requested: the table also holds names, emails,
+// "Automation - Fulfillpheus Status". It is the only field requested: the table also holds names, emails,
 // phone numbers and addresses, and asking for just this one keeps them out of this process entirely.
-const STATUS_FIELD = 'fldelkdJ0nhMei58I'
+const STATUS_FIELD = 'fldq7NMcPN4Mok0I9'
 
 interface ListResponse {
   records: { createdTime: string; fields: Record<string, unknown> }[]

@@ -44,17 +44,17 @@ describe('business days', () => {
 describe('computeStats', () => {
   let cases: CaseRecord[] = [
     { createdAt: '2026-09-28T13:00:00Z', status: null },
-    { createdAt: '2026-09-21T13:00:00Z', status: 'Received' },
-    { createdAt: '2026-09-17T13:00:00Z', status: 'Notified Program Author' },
-    { createdAt: '2026-09-16T13:00:00Z', status: 'Escalated to Leadership' },
-    { createdAt: '2026-08-03T13:00:00Z', status: 'Notified Program Author' },
+    { createdAt: '2026-09-21T13:00:00Z', status: 'New' },
+    { createdAt: '2026-09-17T13:00:00Z', status: 'Open' },
+    { createdAt: '2026-09-16T13:00:00Z', status: 'Awaiting Delivery' },
+    { createdAt: '2026-08-03T13:00:00Z', status: 'Open' },
     { createdAt: '2026-07-10T13:00:00Z', status: 'Resolved' },
-    { createdAt: '2026-09-22T13:00:00Z', status: 'macondo - ineligible atm, dmed update msg' },
+    { createdAt: '2026-09-22T13:00:00Z', status: 'Dismissed' },
     { createdAt: '2026-09-23T13:00:00Z', status: 'A Status Nobody Planned For' },
   ]
   let stats = computeStats(cases, NOW)
 
-  it('splits cases into open, resolved and not eligible', () => {
+  it('splits cases into open, resolved and dismissed', () => {
     assert.deepEqual(stats.totals, { all: 8, open: 6, resolved: 1, ineligible: 1 })
   })
 
@@ -90,10 +90,10 @@ describe('computeStats', () => {
   it('lists statuses in workflow order with public names', () => {
     assert.deepEqual(stats.byStatus, [
       { label: 'Received', count: 2 },
-      { label: 'With program author', count: 2 },
-      { label: 'Escalated to leadership', count: 1 },
+      { label: 'In progress', count: 2 },
+      { label: 'Awaiting delivery', count: 1 },
       { label: 'Resolved', count: 1 },
-      { label: 'Not eligible yet', count: 1 },
+      { label: 'Dismissed', count: 1 },
       { label: 'Other', count: 1 },
     ])
   })
